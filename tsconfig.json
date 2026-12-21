@@ -1,0 +1,17 @@
+{
+  // Checks the source and its tests without emitting. `node --test` runs
+  // the files as they are, which is why test imports name their `.ts`.
+  // `tsconfig.build.json` emits `./dist` for package consumers.
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["*.ts", "*.mts"]
+}

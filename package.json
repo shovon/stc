@@ -1,0 +1,43 @@
+{
+  "name": "spatiotemporal-composability",
+  "version": "0.1.0",
+  "description": "Reversible changes and spatiotemporal component composition, as plain functions with laws.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "composability",
+    "reversible",
+    "undo",
+    "functional",
+    "spatiotemporal"
+  ],
+  "exports": {
+    "./change": {
+      "types": "./dist/change.d.ts",
+      "default": "./dist/change.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=23.6.0"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "test": "node --test \"*.test.mts\"",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
